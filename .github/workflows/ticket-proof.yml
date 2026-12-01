@@ -1,6 +1,10 @@
 name: ticket-proof
 on:
   workflow_dispatch:
+  # Temporary: a push to this branch registers the workflow so the dispatch API can find it (OSCPW-135).
+  push:
+    branches:
+      - os/oscpw-135-prove-ticket-runs-can-push-a-workflow-fi
 jobs:
   proof:
     runs-on: ubuntu-latest
