@@ -24,4 +24,6 @@ def mean_of_positive(values):
 
 
 def describe(values):
+    if len(values) == 0:
+        raise ValueError("describe requires at least one value")
     return "mean=" + str(mean(values)) + " n=" + str(len(values))
