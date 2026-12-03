@@ -2,6 +2,8 @@
 
 
 def mean(values):
+    if len(values) == 0:
+        raise ValueError("mean requires at least one value")
     total = 0
     for v in values:
         total = total + v
@@ -13,6 +15,8 @@ def mean_of_positive(values):
     for v in values:
         if v > 0:
             positive.append(v)
+    if len(positive) == 0:
+        raise ValueError("mean_of_positive requires at least one positive value")
     total = 0
     for v in positive:
         total = total + v
