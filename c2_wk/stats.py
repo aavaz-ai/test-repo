@@ -4,26 +4,17 @@
 def mean(values):
     if len(values) == 0:
         raise ValueError("mean requires at least one value")
-    total = 0
-    for v in values:
-        total = total + v
-    return total / len(values)
+    return sum(values) / len(values)
 
 
 def mean_of_positive(values):
-    positive = []
-    for v in values:
-        if v > 0:
-            positive.append(v)
-    if len(positive) == 0:
+    positive = [v for v in values if v > 0]
+    if not positive:
         raise ValueError("mean_of_positive requires at least one positive value")
-    total = 0
-    for v in positive:
-        total = total + v
-    return total / len(positive)
+    return mean(positive)
 
 
 def describe(values):
     if len(values) == 0:
         raise ValueError("describe requires at least one value")
-    return "mean=" + str(mean(values)) + " n=" + str(len(values))
+    return f"mean={mean(values)} n={len(values)}"
